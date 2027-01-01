@@ -1,6 +1,6 @@
 /**
  * Folio 10 — Firebase Google Sign-In & Firestore Cloud Sync
- * Shares Firebase project 'ncertzero' with isolated Firestore namespace: users/{uid}.folio10
+ * Shares Firebase project 'justimprove-apps' with isolated Firestore namespace: users/{uid}.folio10
  */
 (function () {
   const FB_SDK_VER = '10.14.1';
