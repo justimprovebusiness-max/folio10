@@ -1,0 +1,68 @@
+{
+  "name": "Folio 10 Private AI — Class 10 Studio",
+  "short_name": "Folio 10 AI",
+  "description": "100% symmetrical Class 10 PYQs (2017–2026), IMPs, textbook-grade notes, SVG diagrams & timed mock papers for CBSE and Maharashtra SSC.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8F9FB",
+  "theme_color": "#111827",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "CBSE Class 10 Workspace",
+      "short_name": "CBSE 10",
+      "description": "Open isolated CBSE Class 10 NCERT workspace",
+      "url": "./index.html?board=cbse",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Maharashtra SSC Workspace",
+      "short_name": "MH SSC",
+      "description": "Open isolated Maharashtra State Board SSC workspace",
+      "url": "./index.html?board=mh",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "id": "folio10-private-ai"
+}
