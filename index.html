@@ -687,7 +687,7 @@
 
   <!-- INSTALL PWA GUIDE MODAL -->
   <div id="pwa-install-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="modal-card bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+    <div class="modal-card bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">
           <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Install Folio 10 PWA
@@ -750,13 +750,14 @@
             <li>Saare PYQs + IMPs</li>
             <li>Chapter notes</li>
             <li>Saved &amp; search</li>
+            <li>25M Mini Tests</li>
             <li>Offline mode</li>
           </ul>
         </div>
         <div class="p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60">
           <p class="font-semibold text-slate-900 dark:text-white">Pro &middot; &#8377;99</p>
           <ul class="mt-1.5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed">
-            <li>Unlimited Grand Tests</li>
+            <li>50M &amp; 80M Grand Tests</li>
             <li>Marking schemes</li>
             <li>Reactions vault</li>
             <li>Ad-free focus</li>
@@ -766,11 +767,35 @@
       <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Free plan me padhai lock nahi hoti &mdash; Pro sirf extra practice aur vault ke liye hai.</p>
 
       <ul class="mt-4 space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
-        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Unlimited 25M, 50M Mini &amp; 80M Grand Tests</li>
+        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Unlimited 50M Mini, 80M Grand Tests &amp; Board Paper Mode (25M Mini free)</li>
         <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Complete 10-Year CBSE &amp; MH SSC Marking Schemes</li>
         <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Priority IMP Chapters, Syllabus &amp; Reactions Vault</li>
         <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Zero distractions &middot; Instant progress sync</li>
       </ul>
+
+
+      <div id="pro-steps" class="mt-5 space-y-3 text-left">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Step 1: Copy your unique Device ID</p>
+          <div class="mt-1 flex items-center justify-between gap-2">
+            <code id="pro-device-id" class="text-base font-extrabold tracking-widest text-slate-900 dark:text-white select-all">F10-0000-0000</code>
+            <button id="btn-copy-device-id" type="button" class="px-3 py-2 min-h-[40px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-900 dark:text-white">Copy ID</button>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+          <p class="text-xs font-bold text-slate-900 dark:text-white">Step 2: Telegram par Device ID bhejo</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">Pay <strong>₹99</strong> and send your payment screenshot + copied <strong>Device ID</strong> on Telegram to receive your personal Unlock Key.</p>
+          <a href="https://t.me/justimproveofficial" target="_blank" rel="noopener" class="mt-2 inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">Telegram @justimproveofficial</a>
+        </div>
+        <div>
+          <label for="pro-key-input" class="text-[11px] text-slate-500 dark:text-slate-400">Step 3: Enter your personal Unlock Key</label>
+          <div class="mt-1 flex gap-2">
+            <input id="pro-key-input" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" class="flex-1 min-w-0 px-3 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-base font-mono font-bold uppercase tracking-widest outline-none" />
+            <button id="btn-unlock-pro" type="button" class="px-4 py-2.5 min-h-[44px] rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold whitespace-nowrap">Unlock</button>
+          </div>
+          <div id="pro-key-msg" role="alert" aria-live="polite" class="hidden mt-2 text-xs font-semibold"></div>
+        </div>
+      </div>
 
       <div class="mt-6 flex flex-col gap-2">
         <button id="btn-activate-pro" type="button" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all">
@@ -1791,6 +1816,92 @@
     // =========================================================================
     // 3. STATE MANAGEMENT & SAFE LOCAL STORAGE
     // =========================================================================
+
+    // === FOLIO 10 PRO LICENSE (same system as NCERTZero/PYQZero: Device ID -> Telegram -> Unlock Key) ===
+    const FOLIO_LICENSE_SALT = 'FOLIO10#2027$OM@99K'; // Om: key generator me Folio 10 ke liye yehi salt use karna
+    const FOLIO_PRO_KEY = 'folio10_pro_license_v1';
+    const FOLIO_DEVICE_ID_KEY = 'folio10_device_id_v1';
+
+    function folioDeriveUnlockKey(deviceId) {
+      const clean = String(deviceId || '').trim().toUpperCase();
+      if (!clean) return '';
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let h1 = 0x811c9dc5 >>> 0;
+      let h2 = 0x9e3779b9 >>> 0;
+      const input = clean + '|' + FOLIO_LICENSE_SALT + '|' + clean.split('').reverse().join('');
+      for (let i = 0; i < input.length; i++) {
+        const c = input.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ (c + i * 31), 0x85ebca6b) >>> 0;
+        h2 = ((h2 << 13) | (h2 >>> 19)) >>> 0;
+      }
+      let out = '';
+      let s1 = h1, s2 = h2;
+      for (let i = 0; i < 12; i++) {
+        s1 = (Math.imul(s1 ^ (s1 >>> 15), 0x2c1b3c6d) + 0x297a2d39) >>> 0;
+        s2 = (Math.imul(s2 ^ (s2 >>> 13), 0x1b873593) + 0xe6546b64) >>> 0;
+        out += chars[((s1 ^ s2) >>> 0) % chars.length];
+      }
+      return out.slice(0, 4) + '-' + out.slice(4, 8) + '-' + out.slice(8, 12);
+    }
+
+    function folioGetDeviceId() {
+      try {
+        let id = localStorage.getItem(FOLIO_DEVICE_ID_KEY);
+        if (id && /^F10-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) return id;
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const seg = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+        id = 'F10-' + seg() + '-' + seg();
+        localStorage.setItem(FOLIO_DEVICE_ID_KEY, id);
+        return id;
+      } catch (e) { return 'F10-DEMO-2027'; }
+    }
+
+    function folioPersistLicense(deviceId, key) {
+      try { localStorage.setItem(FOLIO_PRO_KEY, JSON.stringify({ deviceId, key, ok: 1 })); } catch (e) {}
+      try {
+        const req = indexedDB.open('folio10_lic_db', 1);
+        req.onupgradeneeded = () => { req.result.createObjectStore('lic'); };
+        req.onsuccess = () => {
+          const tx = req.result.transaction('lic', 'readwrite');
+          tx.objectStore('lic').put({ deviceId, key, ok: 1 }, 'pro');
+        };
+      } catch (e) {}
+    }
+
+    function folioIsProUnlocked() {
+      const devId = folioGetDeviceId();
+      const expected = folioDeriveUnlockKey(devId);
+      try {
+        const saved = JSON.parse(localStorage.getItem(FOLIO_PRO_KEY) || 'null');
+        if (saved && saved.deviceId === devId && saved.key === expected) return true;
+        const urlKey = (new URLSearchParams(window.location.search).get('key') || '').trim().toUpperCase();
+        if (urlKey && urlKey === expected) { folioPersistLicense(devId, urlKey); return true; }
+      } catch (e) {}
+      return false;
+    }
+
+    function folioRestoreLicenseFromIDB(cb) {
+      try {
+        const req = indexedDB.open('folio10_lic_db', 1);
+        req.onupgradeneeded = () => { req.result.createObjectStore('lic'); };
+        req.onsuccess = () => {
+          const g = req.result.transaction('lic', 'readonly').objectStore('lic').get('pro');
+          g.onsuccess = () => {
+            const rec = g.result;
+            if (rec && rec.deviceId && rec.key && folioDeriveUnlockKey(rec.deviceId) === rec.key) {
+              try {
+                localStorage.setItem(FOLIO_DEVICE_ID_KEY, rec.deviceId);
+                localStorage.setItem(FOLIO_PRO_KEY, JSON.stringify(rec));
+              } catch (e) {}
+              if (cb) cb(true);
+            }
+          };
+        };
+      } catch (e) {}
+    }
+
     const STORAGE_KEY = 'folio10_state_v2';
 
     function loadPersisted() {
@@ -1891,7 +2002,7 @@
       activityDrafts: {},
       theme: persisted.theme,
       defaultBoard: persisted.defaultBoard,
-      isPro: persisted.isPro,
+      isPro: folioIsProUnlocked(), // purana free-activation reset; sirf key se unlock
       smoothMotion: persisted.smoothMotion,
       testHistory: persisted.testHistory,
       formulaSubject: 'all'
@@ -1979,7 +2090,7 @@
         proLbl.textContent = state.isPro ? 'Pro Active' : 'Pro · ₹99';
       }
       if (settingsProBadge) settingsProBadge.textContent = state.isPro ? 'Active ✓' : '₹99';
-      if (activateBtn) activateBtn.textContent = state.isPro ? 'Pro Plan Active ✓ (Switch to Free)' : 'Switch to Pro Plan · ₹99';
+      if (activateBtn) activateBtn.textContent = state.isPro ? 'Pro Plan Active ✓' : 'Switch to Pro Plan · ₹99';
     }
 
 
@@ -2150,6 +2261,7 @@
     }
 
     function startLiveTest() {
+      if (state.testTier > 25 && !requirePro(state.testTier + 'M ' + (state.testTier === 80 ? 'Grand' : 'Mini') + ' Test')) return;
       stopTestTimer();
       state.testBoard = getActiveBoard();
       state.activeTest = buildTestPaper(state.testTier, state.testBoard, state.testScope, state.testSubject);
@@ -2175,6 +2287,7 @@
     function startBoardPaper(presetId) {
       const preset = BOARD_PAPER_PRESETS.find(p => p.id === presetId);
       if (!preset) return;
+      if (!requirePro('Board Paper Mode')) return;
       stopTestTimer();
       state.testBoard = preset.board;
       state.testScope = 'single';
@@ -3446,6 +3559,7 @@
                     <p class="mt-0.5 text-base sm:text-lg font-bold text-slate-900 dark:text-white">${t.marks}M</p>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400">${t.time}</p>
                     <p class="mt-1 text-[10px] text-slate-400 hidden sm:block">${t.desc}</p>
+                    ${t.marks > 25 && !state.isPro ? '<span class="mt-1.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">🔒 PRO ₹99</span>' : t.marks === 25 ? '<span class="mt-1.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">FREE</span>' : ''}
                   </button>
                 `;
               }).join('')}
@@ -3500,7 +3614,7 @@
                   <button type="button" data-board-paper="${p.id}" class="hub-card text-left p-4 rounded-2xl bg-surface-light dark:bg-surface-dark border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500/80 flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${p.board === 'cbse' ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'}">${escapeHtml(p.badge)}</span>
-                      <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">${p.durationMin} min</span>
+                      <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">${p.durationMin} min${state.isPro ? '' : ' · 🔒 PRO'}</span>
                     </div>
                     <div>
                       <p class="text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(p.title)}</p>
@@ -4036,6 +4150,15 @@
             `).join('')}
           </div>
         `;
+      } else if (state.toolkitTab === 'reactions' && !state.isPro) {
+        body = `
+          <div class="elevated-card p-6 rounded-2xl bg-surface-light dark:bg-surface-dark border border-amber-200/80 dark:border-amber-900/60 text-center space-y-3">
+            <p class="text-2xl">🔒</p>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">IMP Reactions Vault — Pro</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Saari important chemical reactions ek jagah, observation cues ke saath. Folio 10 Pro (₹99) me unlock hota hai.</p>
+            <button type="button" data-open-pro="1" class="px-5 py-3 min-h-[44px] rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold">Unlock Pro · ₹99</button>
+          </div>
+        `;
       } else if (state.toolkitTab === 'reactions') {
         body = `
           <div class="space-y-3">
@@ -4252,7 +4375,17 @@
     }
     function openProModal() {
       syncSettingsUI();
+      const idEl = document.getElementById('pro-device-id');
+      if (idEl) idEl.textContent = folioGetDeviceId();
+      const msg = document.getElementById('pro-key-msg');
+      if (msg) msg.classList.add('hidden');
       document.getElementById('pro-modal').classList.add('open');
+    }
+    function requirePro(featureName) {
+      if (state.isPro) return true;
+      showToast((featureName || 'Ye feature') + ' Folio 10 Pro (₹99) me hai — Telegram se key lekar unlock karo.');
+      openProModal();
+      return false;
     }
     function closeProModal() {
       document.getElementById('pro-modal').classList.remove('open');
@@ -4263,6 +4396,13 @@
     function closeResetModal() {
       document.getElementById('confirm-modal').classList.remove('open');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && e.target.id === 'pro-key-input' && e.key === 'Enter') {
+        const b = document.getElementById('btn-unlock-pro');
+        if (b) b.click();
+      }
+    });
 
     document.addEventListener('click', (e) => {
       if (e.target.id === 'settings-backdrop-hit') { closeSettingsDrawer(); return; }
@@ -4276,7 +4416,7 @@
       if (target.id === 'btn-replay-intro') { runSplashIntro(); return; }
       if (target.id === 'btn-open-settings') { openSettingsDrawer(); return; }
       if (target.id === 'btn-close-settings') { closeSettingsDrawer(); return; }
-      if (target.id === 'btn-open-pro') { openProModal(); return; }
+      if (target.id === 'btn-open-pro' || target.getAttribute('data-open-pro')) { openProModal(); return; }
       if (target.id === 'btn-close-pro' || target.id === 'btn-dismiss-pro') { closeProModal(); return; }
       if (target.id === 'btn-settings-pro') { closeSettingsDrawer(); openProModal(); return; }
       if (target.id === 'btn-settings-replay') { closeSettingsDrawer(); runSplashIntro(); return; }
@@ -4284,11 +4424,42 @@
       if (target.id === 'btn-toggle-motion') { applyMotion(!state.smoothMotion); showToast(state.smoothMotion ? '60 FPS Motion enabled' : 'Reduced motion enabled'); return; }
 
       if (target.id === 'btn-activate-pro') {
-        state.isPro = !state.isPro;
-        savePersisted();
-        syncSettingsUI();
-        closeProModal();
-        showToast(state.isPro ? 'Folio 10 Pro (₹99) activated!' : 'Switched back to Free plan');
+        if (state.isPro) { showToast('Folio 10 Pro is device par active hai ✓'); return; }
+        const stepsEl = document.getElementById('pro-steps');
+        if (stepsEl) stepsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const inp = document.getElementById('pro-key-input');
+        if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 450);
+        return;
+      }
+      if (target.id === 'btn-copy-device-id') {
+        const devId = folioGetDeviceId();
+        const done = () => { target.textContent = 'Copied!'; setTimeout(() => { target.textContent = 'Copy ID'; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(devId).then(done).catch(done);
+        else done();
+        return;
+      }
+      if (target.id === 'btn-unlock-pro') {
+        const devId = folioGetDeviceId();
+        const entered = (document.getElementById('pro-key-input').value || '').trim().toUpperCase();
+        const msg = document.getElementById('pro-key-msg');
+        msg.classList.remove('hidden');
+        if (!entered) {
+          msg.style.color = '#fb7185';
+          msg.textContent = 'Pehle Unlock Key likho — format: XXXX-XXXX-XXXX (Telegram par mili hui key).';
+          return;
+        }
+        if (entered === folioDeriveUnlockKey(devId)) {
+          folioPersistLicense(devId, entered);
+          state.isPro = true;
+          savePersisted();
+          syncSettingsUI();
+          msg.style.color = '#34d399';
+          msg.textContent = 'Folio 10 Pro unlocked permanently on this device!';
+          setTimeout(() => { closeProModal(); render(); showToast('Folio 10 Pro active ✓'); }, 700);
+        } else {
+          msg.style.color = '#fb7185';
+          msg.textContent = 'Ye key is device (' + devId + ') ke liye sahi nahi hai. Keys device-locked hoti hain — apni hi Device ID wali key daalo, spelling/dash check karo.';
+        }
         return;
       }
 
@@ -4783,7 +4954,7 @@
           state.saved = new Set(refreshed.saved);
           state.revisedNotes = new Set(refreshed.revisedNotes || []);
           state.theme = refreshed.theme || 'light';
-          state.isPro = !!refreshed.isPro;
+          state.isPro = folioIsProUnlocked();
           state.smoothMotion = refreshed.smoothMotion !== false;
           state.testHistory = refreshed.testHistory || [];
           state.dailyGoal = refreshed.dailyGoal || 20;
@@ -4810,6 +4981,13 @@
       updatePwaStatusUI();
       showToast('Folio 10 added to your home screen!');
     });
+    if (!state.isPro) folioRestoreLicenseFromIDB(() => {
+      state.isPro = true;
+      savePersisted();
+      syncSettingsUI();
+      render();
+    });
+
     window.addEventListener('popstate', () => {
       const openModal = document.querySelector('.modal-backdrop.open');
       const drawer = document.getElementById('settings-drawer');

@@ -1,5 +1,5 @@
-// Folio 10 Offline Service Worker (folio10-v5.0-round2)
-const CACHE_NAME = 'folio10-v5.0-round2';
+// Folio 10 Offline Service Worker (folio10-v5.1-prokey)
+const CACHE_NAME = 'folio10-v5.1-prokey';
 const PRECACHE_URLS = [
   "./",
   "./ai_explainer_folio10.js",
