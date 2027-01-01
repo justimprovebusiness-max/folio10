@@ -1,7 +1,7 @@
 {
-  "name": "Folio 10 Private AI — Class 10 Studio",
-  "short_name": "Folio 10 AI",
-  "description": "100% symmetrical Class 10 PYQs (2017–2026), IMPs, textbook-grade notes, SVG diagrams & timed mock papers for CBSE and Maharashtra SSC.",
+  "name": "Folio 10 — Class 10 PYQ & IMP",
+  "short_name": "Folio 10",
+  "description": "Class 10 PYQs & IMPs for CBSE (994 PYQs) and Maharashtra SSC (1,018 PYQs) — chapter-wise previous year questions, important questions, textbook notes and timed mock papers.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

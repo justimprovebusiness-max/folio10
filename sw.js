@@ -1,5 +1,5 @@
-// Folio 10 Offline Service Worker (folio10-private-ai-v4.7)
-const CACHE_NAME = 'folio10-private-ai-v4.8-profile-prices';
+// Folio 10 Offline Service Worker (folio10-v4.9-interface)
+const CACHE_NAME = 'folio10-v4.9-interface';
 const PRECACHE_URLS = [
   "./",
   "./ai_explainer_folio10.js",
